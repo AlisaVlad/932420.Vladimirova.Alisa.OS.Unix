@@ -1,0 +1,24 @@
+services:
+  broker:
+    image: redis:7-alpine
+    restart: unless-stopped
+
+  manager:
+    build: .
+    command: python manager.py
+    ports:
+      - "127.0.0.1:8000:5000"
+    environment:
+      - REDIS_HOST=broker
+    depends_on:
+      - broker
+
+  worker:
+    build: .
+    command: python worker.py
+    environment:
+      - REDIS_HOST=broker
+    depends_on:
+      - broker
+    deploy:
+      replicas: 3
