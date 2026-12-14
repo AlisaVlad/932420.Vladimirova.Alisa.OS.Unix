@@ -110,5 +110,3 @@ module_init(tsuzero_init);
 module_exit(tsuzero_exit);
 
 MODULE_LICENSE("GPL");
-MODULE_AUTHOR("Student");
-MODULE_DESCRIPTION("Block device /dev/zero emulator");
